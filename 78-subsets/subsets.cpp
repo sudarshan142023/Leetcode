@@ -1,28 +1,29 @@
 class Solution {
 public:
+
+vector<int> temp;
+void solve(int index, vector<int>& nums,vector<int>& temp,vector<vector<int>>& ans)
+{
+    if(index == nums.size())
+    {
+        ans.push_back(temp);
+        return;
+    }
+
+    temp.push_back(nums[index]);
+
+    solve(index+1,nums,temp,ans);
+
+    temp.pop_back();
+    solve(index+1,nums,temp,ans);
+
+}
     vector<vector<int>> subsets(vector<int>& nums) 
     {
-        vector<vector<int>> result;
-        
-        result.push_back({});
+        vector<vector<int>> ans;
 
-       
-        for(int i=0; i<nums.size(); i++)
-        {
-            int size = result.size();
+        solve(0,nums,temp,ans);
 
-            for(int j=0; j<size; j++)
-            {
-                vector<int> current = result[j];
-                
-                current.push_back(nums[i]);
-
-                result.push_back(current);
-            }
-            
-            
-        }
-
-        return result;
+        return ans;  
     }
 };
